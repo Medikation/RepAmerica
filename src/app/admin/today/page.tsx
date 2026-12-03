@@ -309,7 +309,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         .ra-admin .td-golive__days { display:flex; flex-wrap:wrap; gap:6px; }
         .ra-admin .td-golive__days a { padding:2px 9px; border:1px solid #ddd; border-radius:999px; text-decoration:none; color:#01214B; font-weight:600; white-space:nowrap; }
         .ra-admin .td-golive__days a[aria-current] { background:#01214B; border-color:#01214B; color:#fff; }
-        .ra-admin .td-golive--ahead { border-color:#DD0505; }
+        .ra-admin .td-golive--ahead { border-color:#C8102E; }
         .ra-admin .td-golive__count { font-size:1.15rem; color:#888; }
         .ra-admin .td-golive__hint { font-size:1.15rem; color:#888; margin:6px 0 0; }
       `}</style>
@@ -342,7 +342,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         <div className="td-pkg__row td-golive__colors">
           <span className="td-pkg__label">Brand colors</span>
           <span className="td-swatch" style={{ background: "#01214B" }} /><code className="td-pkg__title td-pkg__title--sm">#01214B</code><CopyButton text="#01214B" label="Copy navy" />
-          <span className="td-swatch" style={{ background: "#DD0505" }} /><code className="td-pkg__title td-pkg__title--sm">#DD0505</code><CopyButton text="#DD0505" label="Copy red" />
+          <span className="td-swatch" style={{ background: "#C8102E" }} /><code className="td-pkg__title td-pkg__title--sm">#C8102E</code><CopyButton text="#C8102E" label="Copy red" />
         </div>
         {igStreamKey ? (
           <>

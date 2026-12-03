@@ -10,7 +10,7 @@
         --color-foreground: 18,18,18;
         --color-background-contrast: 191,191,191;
         --color-shadow: 18,18,18;
-        --color-button: 221,0,0;
+        --color-button: 200,16,46;
         --color-button-text: 255,255,255;
         --color-secondary-button: 255,255,255;
         --color-secondary-button-text: 18,18,18;
@@ -148,7 +148,7 @@
         --color-foreground: 255,255,255;
         --color-background-contrast: 182,0,0;
         --color-shadow: 18,18,18;
-        --color-button: 221,0,0;
+        --color-button: 200,16,46;
         --color-button-text: 255,255,255;
         --color-secondary-button: 157,0,0;
         --color-secondary-button-text: 18,18,18;
@@ -171,7 +171,7 @@
         --color-foreground: 18,18,18;
         --color-background-contrast: 191,191,191;
         --color-shadow: 18,18,18;
-        --color-button: 221,0,0;
+        --color-button: 200,16,46;
         --color-button-text: 255,255,255;
         --color-secondary-button: 255,255,255;
         --color-secondary-button-text: 18,18,18;

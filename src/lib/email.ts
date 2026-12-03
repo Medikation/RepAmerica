@@ -1,6 +1,6 @@
 // Transactional e-mail through Resend's REST API (same mechanism as /api/contact). No-op with a console warning when
 // RESEND_API_KEY is unset, so checkout/fulfilment never block on e-mail.
-// Brand: Cormorant display + Inter body, ink #121212, Rep America red #dd0000, white paper — mirrors the site theme.
+// Brand: Cormorant display + Inter body, ink #121212, Rep America red #c8102e, white paper — mirrors the site theme.
 const FROM = process.env.ORDER_FROM_EMAIL ?? process.env.CONTACT_FROM_EMAIL ?? "Rep America <orders@repamerica.com>";
 const REPLY_TO = "team@repamerica.com";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://repamerica.com";
@@ -72,7 +72,7 @@ function layout(opts: { kicker: string; title: string; bodyHtml: string; prehead
   <tr><td align="center" style="padding:28px 32px 36px;border-top:1px solid #eeeeee;font-family:Inter,Helvetica,Arial,sans-serif;">
     <div style="font-family:Cormorant,'Cormorant Garamond',Georgia,serif;font-size:22px;color:#121212;">America. Ideas. Discussion.</div>
     <div style="font-family:Cormorant,'Cormorant Garamond',Georgia,serif;font-size:16px;color:#555555;margin-top:4px;">Building Stronger Americans.</div>
-    <div style="width:56px;height:2px;background:#dd0000;margin:16px auto;"></div>
+    <div style="width:56px;height:2px;background:#c8102e;margin:16px auto;"></div>
     <div style="font-size:12px;line-height:1.7;color:#777777;">Questions? Reply to this e-mail or write to <a href="mailto:team@repamerica.com" style="color:#777777;">team@repamerica.com</a>.<br>
     <a href="${SITE}" style="color:#777777;">repamerica.com</a> &nbsp;·&nbsp; © ${new Date().getFullYear()} Rep America</div>
   </td></tr>
@@ -95,7 +95,7 @@ function itemsTable(o: EmailOrder) {
 
 const addressBlock = (title: string, addr: string) => `<div style="margin-top:22px;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#121212;opacity:.7;margin-bottom:6px;">${esc(title)}</div><div style="font-size:15px;line-height:1.55;color:#121212;">${esc(addr).replace(/\n/g, "<br>")}</div></div>`;
 
-const button = (href: string, label: string) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0 6px;"><tr><td style="background:#dd0000;"><a href="${href}" style="display:inline-block;padding:13px 24px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;color:#ffffff;text-decoration:none;">${esc(label)}</a></td></tr></table>`;
+const button = (href: string, label: string) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0 6px;"><tr><td style="background:#c8102e;"><a href="${href}" style="display:inline-block;padding:13px 24px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;color:#ffffff;text-decoration:none;">${esc(label)}</a></td></tr></table>`;
 
 /** Sent by the Stripe webhook the moment an order is paid. */
 export function orderConfirmationEmail(o: EmailOrder) {
