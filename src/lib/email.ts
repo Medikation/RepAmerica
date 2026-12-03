@@ -4,7 +4,7 @@
 const FROM = process.env.ORDER_FROM_EMAIL ?? process.env.CONTACT_FROM_EMAIL ?? "Rep America <orders@repamerica.com>";
 const REPLY_TO = "team@repamerica.com";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://repamerica.com";
-const LOGO = "https://udeivbgtpfccbtstvsxa.supabase.co/storage/v1/object/public/media/files/rep-america-logo-horizontal.png";
+const LOGO = `${SITE}/brand/rep-america-star-tag.png`; // REP ★ AMERICA star tag (2026-12-02); SVG twin is the site header logo via settings.theme.logo
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
