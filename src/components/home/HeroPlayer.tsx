@@ -7,7 +7,7 @@ import Image from "next/image";
  *  port of the inline <script> in sections/home-hero.liquid.
  *  The thumbnail goes through Next/Vercel image optimization (smaller, CDN-cached, preloaded with `priority`) and shows a
  *  blurred tiny preview (`blurDataURL`, fetched server-side) instead of a black box while it loads. */
-export default function HeroPlayer({ videoId, title, duration, blurDataURL }: { videoId: string; title: string; duration: string; blurDataURL?: string }) {
+export default function HeroPlayer({ videoId, title, duration, blurDataURL, priority = true }: { videoId: string; title: string; duration: string; blurDataURL?: string; priority?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [src, setSrc] = useState(`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`);
   return (
@@ -26,7 +26,7 @@ export default function HeroPlayer({ videoId, title, duration, blurDataURL }: { 
             alt=""
             width={1280}
             height={720}
-            priority
+            priority={priority}
             sizes="(max-width: 749px) 100vw, (max-width: 989px) 70vw, 640px"
             placeholder={blurDataURL ? "blur" : "empty"}
             blurDataURL={blurDataURL}

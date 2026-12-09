@@ -6,7 +6,14 @@ import HatBuyButton from "./HatBuyButton";
 import { youtubeBlurDataUrl } from "@/lib/thumb";
 import { articleUrl, articleVideoId, isBlank, shortDate, str } from "./util";
 
+/** Book of the Month (Round 106): set in the hero section's settings as `book_of_month`. The book's cover, title, author,
+ *  guide link and Amazon link come from its Great Books guide row (`handle`); the video is whichever one is named here. */
+export interface BookOfMonthSettings {
+  month?: string; handle?: string; video_id?: string; video_title?: string; video_duration?: string; video_href?: string; note?: string;
+}
+
 export interface HomeMediaHeroSettings {
+  book_of_month?: BookOfMonthSettings;
   heading?: string; heading_2?: string; video_label?: string;
   hats_eyebrow?: string; hats_heading?: string; hats_link?: string; hats_link_label?: string;
 }
@@ -14,7 +21,11 @@ export interface HomeMediaHeroSettings {
 /** Homepage hero, Round 82: headline + a 1-big/2-small block of the latest cuts, with a merch rail of the Rep America hats
  *  directly beneath it so a visitor from YouTube sees "watch" and "wear" in the first screen. Replaces home-hero
  *  (headline + portrait + one video); the portrait moved down to the closing CTA. */
-export default async function HomeMediaHero({ id, settings, videos, hats }: { id: string; settings: HomeMediaHeroSettings; videos: Article[]; hats: Product[] }) {
+export default async function HomeMediaHero({ id, settings, videos, hats, book }: { id: string; settings: HomeMediaHeroSettings; videos: Article[]; hats: Product[]; book?: Article | null }) {
+  const botm = settings.book_of_month;
+  const botmVideo = str(botm?.video_id).trim();
+  const botmBlur = book && botmVideo ? await youtubeBlurDataUrl(botmVideo) : undefined;
+  const botmAffiliate = str(book?.meta?.affiliate_url).trim();
   const [lead, ...rest] = videos;
   const leadId = lead ? articleVideoId(lead) : "";
   const leadBlur = leadId ? await youtubeBlurDataUrl(leadId) : undefined;
@@ -61,6 +72,40 @@ export default async function HomeMediaHero({ id, settings, videos, hats }: { id
                 })}
               </div>
             </div>
+          )}
+
+          {book && botm && (
+            <aside className="ra-botm" aria-labelledby={`Botm-${id}`}>
+              <div className="ra-botm__text">
+                <p className="ra-botm__eyebrow">Book of the Month{!isBlank(botm.month) && <span> · {botm.month}</span>}</p>
+                <div className="ra-botm__book">
+                  {book.image_url && (
+                    <a className="ra-botm__cover" href={articleUrl(book)} tabIndex={-1} aria-hidden="true">
+                      <img src={book.image_url} alt="" width={book.image_width ?? undefined} height={book.image_height ?? undefined} loading="lazy" />
+                    </a>
+                  )}
+                  <div>
+                    <h2 id={`Botm-${id}`} className="ra-botm__title"><a href={articleUrl(book)}>{book.title}</a></h2>
+                    {!isBlank(book.meta?.author) && <p className="ra-botm__author">{str(book.meta?.author)}</p>}
+                    {!isBlank(botm.note) && <p className="ra-botm__note">{botm.note}</p>}
+                    <div className="ra-botm__actions">
+                      <a className="ra-botm__btn" href={articleUrl(book)}>Read the guide</a>
+                      {botmAffiliate && <a className="ra-botm__link" href={botmAffiliate} target="_blank" rel="noopener sponsored">View on Amazon →</a>}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {botmVideo && (
+                <div className="ra-botm__video">
+                  <HeroPlayer videoId={botmVideo} title={str(botm.video_title) || book.title} duration={str(botm.video_duration)} blurDataURL={botmBlur} priority={false} />
+                  {!isBlank(botm.video_title) && (
+                    isBlank(botm.video_href)
+                      ? <p className="ra-botm__video-title">{botm.video_title}</p>
+                      : <a className="ra-botm__video-title" href={str(botm.video_href)}>{botm.video_title}</a>
+                  )}
+                </div>
+              )}
+            </aside>
           )}
 
           {hats.length > 0 && (
@@ -198,6 +243,38 @@ function heroStyle(id: string): string {
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
 
+  /* book of the month */
+  ${S} .ra-botm {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+    margin-top: 40px;
+    padding: 28px 32px;
+    border: 1px solid rgba(20, 20, 15, 0.12);
+    border-top: 3px solid #c62436;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(20, 18, 14, 0.07);
+  }
+  ${S} .ra-botm__eyebrow { margin: 0 0 16px; color: #c62436; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  ${S} .ra-botm__eyebrow span { color: rgba(20, 20, 15, 0.55); }
+  ${S} .ra-botm__book { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 26px; align-items: start; }
+  ${S} .ra-botm__cover { display: block; border-radius: 4px; overflow: hidden; box-shadow: 0 12px 26px rgba(20, 18, 14, 0.22); }
+  ${S} .ra-botm__cover img { display: block; width: 100%; height: auto; }
+  ${S} .ra-botm__title { margin: 0; font-family: var(--font-heading-family, Georgia, serif); font-size: clamp(30px, 3vw, 42px); font-weight: var(--font-heading-weight, 700); line-height: 1.04; letter-spacing: -0.02em; }
+  ${S} .ra-botm__title a { color: #14140f; text-decoration: none; }
+  ${S} .ra-botm__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  ${S} .ra-botm__author { margin: 6px 0 0; color: rgba(20, 20, 15, 0.6); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  ${S} .ra-botm__note { margin: 14px 0 0; color: rgba(20, 20, 15, 0.82); font-size: 16px; line-height: 1.55; }
+  ${S} .ra-botm__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; }
+  ${S} .ra-botm__btn { display: inline-block; padding: 11px 22px; border-radius: 999px; background: #0f1e3d; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background .15s ease; }
+  ${S} .ra-botm__btn:hover { background: #c62436; }
+  ${S} .ra-botm__link { color: #14140f; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  ${S} .ra-botm__link:hover { color: #c62436; }
+  ${S} .ra-botm__video-title { display: block; margin: 10px 0 0; color: rgba(20, 20, 15, 0.7); font-size: 14px; line-height: 1.35; text-decoration: none; }
+  ${S} a.ra-botm__video-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+
   /* hat rail */
   ${S} .ra-hat-rail {
     display: grid;
@@ -238,6 +315,7 @@ function heroStyle(id: string): string {
     ${S} .ra-hat-rail { grid-template-columns: 1fr; gap: 18px; }
   }
   @media screen and (max-width: 989px) {
+    ${S} .ra-botm { grid-template-columns: 1fr; gap: 22px; margin-top: 30px; padding: 22px 20px; }
     ${S} .ra-media-hero__inner { width: calc(100% - 40px); padding: 22px 0 32px; }
     ${S} .ra-media-hero__head { display: block; margin-bottom: 18px; }
     ${S} .ra-media-hero__tagline { margin-top: 10px; padding-left: 0; border-left: 0; padding-top: 10px; border-top: 2px solid #c62436; display: inline-block; }
@@ -247,6 +325,8 @@ function heroStyle(id: string): string {
     ${S} .ra-media-hero__card-title { font-size: 15px; }
   }
   @media screen and (max-width: 749px) {
+    ${S} .ra-botm__book { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; }
+    ${S} .ra-botm__note { font-size: 15px; }
     ${S} .ra-media-hero__heading { font-size: clamp(32px, 9vw, 40px); }
     ${S} .ra-media-hero__side { grid-template-columns: 1fr; }
     /* phone: one swipeable row of big photo cards (same card as desktop), instead of three stacked thumbnails */

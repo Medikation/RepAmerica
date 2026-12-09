@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cache } from "react";
-import { getArticles, getCollection, getSetting, orderedSections, type Blog } from "@/lib/data";
+import { getArticle, getArticles, getCollection, getSetting, orderedSections, type Blog } from "@/lib/data";
 import { buildMetadata } from "@/lib/seo";
 import HomeHero, { type HomeHeroSettings } from "@/components/home/HomeHero";
 import HomeMediaHero, { type HomeMediaHeroSettings } from "@/components/home/HomeMediaHero";
@@ -39,7 +39,9 @@ async function HomeSection({ id, section, heroBlog }: { id: string; section: Sec
       const videos = await heroVideos(asBlog(s.video_blog));
       const col = await getCollection(s.hats_collection || "rep-america");
       const hats = (col?.products ?? []).filter((p) => p.is_published).slice(0, 3);
-      return <HomeMediaHero id={sid} settings={s} videos={videos} hats={hats} />;
+      const bookHandle = typeof s.book_of_month?.handle === "string" ? s.book_of_month.handle.trim() : "";
+      const book = bookHandle ? await getArticle("great-books", bookHandle).catch(() => null) : null;
+      return <HomeMediaHero id={sid} settings={s} videos={videos} hats={hats} book={book} />;
     }
     case "home-project-intro":
       return <HomeProjectIntro id={sid} settings={section.settings as HomeProjectIntroSettings} />;
