@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/adminAuth";
 import { supabaseAdmin } from "@/lib/supabase";
-import { thumbLines, liveDateKey } from "@/lib/liveThumb";
+import { liveThumbLabel, liveDateKey } from "@/lib/liveThumb";
 import CopyButton from "@/components/admin/CopyButton";
 import { fetchCalendarEvents, zonedDayStart, dayKey, addDays, PT, CALENDAR_USER, type CalEvent } from "@/lib/googleCalendar";
 
@@ -336,7 +336,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         <div className="td-pkg__row td-pkg__thumbrow">
           <span className="td-pkg__label">Thumbnail</span>
           <a href={`/admin/today/live-thumb?${thumbQ}dl=1`} className="td-pkg__thumb" title="Download the thumbnail"><img src={`/admin/today/live-thumb?${thumbQ}w=480`} alt="" /></a>
-          <span className="td-pkg__peek">{thumbLines(settings.get("live_thumb_words")).join(" ")} · {titleDate(liveKey).toUpperCase()} · 3840×2160 PNG, your original size · <a href={`/admin/today/live-thumb?${thumbQ}dl=1`}>Download</a> · <a href={`/admin/today/live-thumb${liveIsToday ? "" : `?date=${liveKey}`}`} target="_blank" rel="noreferrer">Open</a></span>
+          <span className="td-pkg__peek">{liveThumbLabel(settings.get("live_thumb_style"), settings.get("live_thumb_words"))} · {titleDate(liveKey).toUpperCase()} · 3840×2160 PNG, your original size · <a href={`/admin/today/live-thumb?${thumbQ}dl=1`}>Download</a> · <a href={`/admin/today/live-thumb${liveIsToday ? "" : `?date=${liveKey}`}`} target="_blank" rel="noreferrer">Open</a></span>
         </div>
         <p className="td-golive__hint">The date is today&apos;s (Pacific) unless you pick another day above — use that when scheduling streams ahead; the title, description and thumbnail all follow it. Same title, description, tags and thumbnail for every open-topic live; the 📱 button is for the vertical twin.</p>
         <div className="td-pkg__row td-golive__colors">

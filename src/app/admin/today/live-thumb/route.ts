@@ -1,5 +1,6 @@
-// GET /admin/today/live-thumb  →  today's "REP AMERICA LIVE · POLITICS. LAUGHS. LIFE. · NOV 20" thumbnail (3840×2160 PNG, his original size).
-// Drawn on his blank photo: the words come from show_settings.live_thumb_words, the date is today's in Pacific, same as the title in the go-live box — or any day with `?date=2026-11-25` (the date picker in the go-live box, for scheduling streams ahead). `?dl=1` downloads it; `?w=480` is the small preview.
+// GET /admin/today/live-thumb  →  today's live thumbnail (3840×2160 PNG, his original size).
+// Default style "medi": his LIVE WITH MEDI master with the date drawn on it. show_settings.live_thumb_style = "words" brings back the
+// earlier look drawn on his blank photo (words from show_settings.live_thumb_words). The date is today's in Pacific, same as the title in the go-live box — or any day with `?date=2026-11-25` (the date picker in the go-live box, for scheduling streams ahead). `?dl=1` downloads it; `?w=480` is the small preview.
 // Admin-only, like the rest of /admin.
 import { NextResponse } from "next/server";
 import { getAdmin } from "@/lib/adminAuth";
@@ -21,8 +22,9 @@ export async function GET(req: Request) {
   const key = liveDateKey(url.searchParams.get("date")) ?? dayKey(Date.now());
   const w = Number(url.searchParams.get("w"));
   // The words on it live in show_settings.live_thumb_words ("POLITICS.|LAUGHS.|LIFE." — "|" starts a new line); missing → the default.
-  const { data: row } = await supabaseAdmin().from("show_settings").select("value").eq("key", "live_thumb_words").maybeSingle();
-  const img = await renderLiveThumb(key, { words: (row as { value: string | null } | null)?.value, previewWidth: w >= 100 && w <= 1920 ? Math.round(w) : undefined });
+  const { data: rows } = await supabaseAdmin().from("show_settings").select("key,value").in("key", ["live_thumb_words", "live_thumb_style"]);
+  const setting = (k: string) => ((rows ?? []) as { key: string; value: string | null }[]).find((r) => r.key === k)?.value;
+  const img = await renderLiveThumb(key, { words: setting("live_thumb_words"), style: setting("live_thumb_style"), previewWidth: w >= 100 && w <= 1920 ? Math.round(w) : undefined });
   return new NextResponse(new Uint8Array(img.body), {
     headers: {
       "Content-Type": img.type,

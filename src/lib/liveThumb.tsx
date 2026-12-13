@@ -1,4 +1,7 @@
-// Renders the thumbnail for Medi's open-topic lives at its original size (3840×2160):
+// Renders the thumbnail for Medi's open-topic lives at its original size (3840×2160). Two styles (show_settings.live_thumb_style):
+//   "medi" (default since 2026-12-13) — his own master with LIVE WITH [MEDI] already on it (src/assets/stream-thumbs/live-medi.png,
+//     YouTube_Thumbnail 2026-12-13); only the date is drawn: Montserrat Black, navy on a white block under the MEDI block.
+//   "words" — the earlier look, drawn on the blank photo:
 //   REP AMERICA [LIVE]   ← small branding line, LIVE in a red block
 //   POLITICS.            ← the words: 1–4 lines, all the same size, fitted to the navy column
 //   [LAUGHS.]            ← a line written *LIKE THIS* sits on a red block (the one accent)
@@ -10,7 +13,7 @@
 // and a new photo is a replacement of that one PNG. Output is a lossless PNG. Server-only — used by /admin/today/live-thumb.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import sharp, { type OverlayOptions } from "sharp";
+import sharp, { type OverlayOptions, type Sharp } from "sharp";
 import { ImageResponse } from "next/og";
 
 const COL_CENTER_X = 2999; // centre of the navy text column on the 3840-wide photo
@@ -31,8 +34,18 @@ const WHITE = { r: 255, g: 255, b: 255, alpha: 1 };
 export const LIVE_THUMB_WORDS_DEFAULT = "POLITICS.|*LAUGHS.*|LIFE.";
 
 const assets = (f: string) => path.join(process.cwd(), "src", "assets", f);
-let fontCache: Promise<ArrayBuffer> | null = null;
-const anton = () => (fontCache ??= readFile(assets("fonts/Anton.ttf")).then((b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer));
+const fontFiles: Record<string, Promise<ArrayBuffer>> = {};
+const fontData = (file: string) => (fontFiles[file] ??= readFile(assets(`fonts/${file}`)).then((b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer));
+const ANTON = { name: "Anton", file: "Anton.ttf", weight: 400 as const };
+const MONTSERRAT_BLACK = { name: "Montserrat", file: "Montserrat-Black.ttf", weight: 900 as const };
+type Face = typeof ANTON | typeof MONTSERRAT_BLACK;
+
+// "medi" style: where the date sits on live-medi.png (measured off his Canva example, 2026-12-13).
+const MEDI_DATE_CENTER_X = 816, MEDI_DATE_BLOCK_TOP = 1593, MEDI_DATE_BLOCK_H = 270, MEDI_DATE_SIZE = 226, MEDI_DATE_PAD_X = 70;
+export type LiveThumbStyle = "medi" | "words";
+export const liveThumbStyle = (v: string | null | undefined): LiveThumbStyle => ((v || "").trim().toLowerCase() === "words" ? "words" : "medi");
+/** What the thumbnail says, for the caption next to it on the Today tab. */
+export const liveThumbLabel = (style: string | null | undefined, words: string | null | undefined) => (liveThumbStyle(style) === "medi" ? "LIVE WITH MEDI" : thumbLines(words).join(" "));
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 /** "NOV 20" from a day key (YYYY-MM-DD) — the way the date is written on the thumbnail (month abbreviation + day, no year). */
@@ -55,12 +68,12 @@ export const thumbLines = (words: string | null | undefined) => {
 };
 
 type Ink = { png: Buffer; width: number; height: number };
-/** One line of Anton at `size` (white unless `color` is given), trimmed to its ink. */
-async function ink(text: string, size: number, color = "#fff"): Promise<Ink> {
-  const W = Math.min(8000, Math.ceil(text.length * size * 0.75) + 400), H = Math.ceil(size * 1.6);
+/** One line of text at `size` (Anton unless `face` is given; white unless `color` is given), trimmed to its ink. */
+async function ink(text: string, size: number, color = "#fff", face: Face = ANTON): Promise<Ink> {
+  const W = Math.min(8000, Math.ceil(text.length * size * (face === ANTON ? 0.75 : 1.1)) + 400), H = Math.ceil(size * 1.6);
   const res = new ImageResponse(
-    <div style={{ width: W, height: H, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Anton", fontSize: size, color, whiteSpace: "nowrap" }}>{text}</div>,
-    { width: W, height: H, fonts: [{ name: "Anton", data: await anton(), weight: 400, style: "normal" }] },
+    <div style={{ width: W, height: H, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: face.name, fontSize: size, fontWeight: face.weight, color, whiteSpace: "nowrap" }}>{text}</div>,
+    { width: W, height: H, fonts: [{ name: face.name, data: await fontData(face.file), weight: face.weight, style: "normal" }] },
   );
   const { data, info } = await sharp(Buffer.from(await res.arrayBuffer())).trim().png().toBuffer({ resolveWithObject: true });
   return { png: data, width: info.width, height: info.height };
@@ -69,7 +82,16 @@ const block = (width: number, height: number, background = RED) => sharp({ creat
 const redBlock = (width: number, height: number) => block(width, height);
 
 /** Full-size PNG (lossless) by default; `previewWidth` gives a small JPEG for the admin page. */
-export async function renderLiveThumb(dayKey: string, opts: { words?: string | null; previewWidth?: number } = {}): Promise<{ body: Buffer; type: "image/png" | "image/jpeg" }> {
+export async function renderLiveThumb(dayKey: string, opts: { words?: string | null; style?: string | null; previewWidth?: number } = {}): Promise<{ body: Buffer; type: "image/png" | "image/jpeg" }> {
+  if (liveThumbStyle(opts.style) === "medi") {
+    // His master already carries LIVE WITH [MEDI]; draw the date block under it.
+    const [template, date] = await Promise.all([readFile(assets("stream-thumbs/live-medi.png")), ink(thumbDate(dayKey), MEDI_DATE_SIZE, NAVY, MONTSERRAT_BLACK)]);
+    const dateX = Math.round(MEDI_DATE_CENTER_X - date.width / 2);
+    return finish(sharp(template).composite([
+      { input: await block(date.width + 2 * MEDI_DATE_PAD_X, MEDI_DATE_BLOCK_H, WHITE), top: MEDI_DATE_BLOCK_TOP, left: dateX - MEDI_DATE_PAD_X },
+      { input: date.png, top: MEDI_DATE_BLOCK_TOP + Math.round((MEDI_DATE_BLOCK_H - date.height) / 2), left: dateX },
+    ]), opts.previewWidth);
+  }
   const parsed = parseLines(opts.words);
   const meta = parsed.length ? parsed : parseLines(LIVE_THUMB_WORDS_DEFAULT);
   const lines = meta.map((l) => l.text);
@@ -110,7 +132,10 @@ export async function renderLiveThumb(dayKey: string, opts: { words?: string | n
   const dateX = Math.round(COL_CENTER_X - date.width / 2);
   layers.push({ input: await block(date.width + 2 * DATE_PAD_X, date.height + 2 * DATE_PAD_Y, WHITE), top: DATE_TOP - DATE_PAD_Y, left: dateX - DATE_PAD_X });
   layers.push({ input: date.png, top: DATE_TOP, left: dateX });
-  const full = sharp(template).composite(layers);
-  if (opts.previewWidth) return { body: await sharp(await full.png({ compressionLevel: 1 }).toBuffer()).resize({ width: opts.previewWidth }).jpeg({ quality: 85 }).toBuffer(), type: "image/jpeg" };
+  return finish(sharp(template).composite(layers), opts.previewWidth);
+}
+
+async function finish(full: Sharp, previewWidth?: number): Promise<{ body: Buffer; type: "image/png" | "image/jpeg" }> {
+  if (previewWidth) return { body: await sharp(await full.png({ compressionLevel: 1 }).toBuffer()).resize({ width: previewWidth }).jpeg({ quality: 85 }).toBuffer(), type: "image/jpeg" };
   return { body: await full.png({ compressionLevel: 6 }).toBuffer(), type: "image/png" };
 }
