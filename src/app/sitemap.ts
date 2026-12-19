@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 import { getArticles, getCollections, getProducts, type Blog } from "@/lib/data";
 import { supabase } from "@/lib/supabase";
 
-export const revalidate = 300;
+// 2026-12-18: `revalidate = 300` never took effect here. The sitemap was frozen at each deploy (new videos and
+// edited posts were missing until the next push). Render it per request so new rows and updated_at show up at once.
+export const dynamic = "force-dynamic";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://repamerica.com";
 const BLOGS: Blog[] = ["watch", "great-books", "essentials"];
