@@ -49,7 +49,7 @@ export default async function RepAmericaSchedulePage() {
         about: (
           <>
             <p>
-              Rep America is Medi&apos;s channel. The show is <strong>Rep America LIVE</strong>{s.daily ? <>, on YouTube {s.daily.label}</> : null}: the day&apos;s politics, clips and posts, open debates, books, money, family and whatever comes up. It streams in vertical and widescreen at the same time, so watch whichever way you like.
+              Rep America is Medi&apos;s channel. The show is <strong>Rep America LIVE</strong>{s.daily ? <>, on YouTube {s.daily.label}</> : null}: the day&apos;s politics, clips and posts, open debates, books, money and family. It streams in vertical and widescreen at the same time, so watch whichever way you like.
             </p>
             <p>
               When President Trump or the White House does something worth watching live, Medi goes live for it and it shows up here with a red button. For the full political calendar, including events he isn&apos;t covering, see the <a href={SCHEDULE_PATH}>Trump &amp; White House schedule</a>.
