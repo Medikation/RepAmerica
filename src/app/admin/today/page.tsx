@@ -57,7 +57,7 @@ const stampPT = (iso: string) => new Date(iso).toLocaleString("en-US", { month: 
 // "Nov 20" from a Pacific day key (YYYY-MM-DD) — the date he puts at the end of a live title (month abbreviation + day, no year).
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const titleDate = (key: string) => { const [, m, d] = key.split("-").map(Number); return `${MONTHS[m - 1]} ${d}`; };
-const TALK_TITLE_DEFAULT = "LIVE with Medi | Politics, Life & Whatever Comes Up | {date}";
+const TALK_TITLE_DEFAULT = "LIVE with Medi | Politics, Laughs & Life | {date}";
 // YouTube tags for the open-topic live — comma-separated, pasted straight into the Tags box (YouTube caps the whole list at 500 characters). Override in show_settings.talk_tags.
 const TALK_TAGS_DEFAULT = "Rep America, RepAmerica, Medi, LIVE with Medi, politics live, live stream, political commentary, Trump, Trump news, news today, politics today, current events, MAGA, America First, conservative, conservative commentary, Republican, White House, live debate, open debate, political debate, live chat, talk show, books, life";
 const TALK_DESCRIPTION_DEFAULT = `Politics, laughs and life, live with Medi. I'm going through posts and clips, reacting to what's happening, and talking about whatever comes up: the news, books, money, family, ridiculous videos, or a debate with the chat. No script.
