@@ -11,7 +11,7 @@ const dateOnly = (ms: number) => isoET(ms).slice(0, 10).replace(/-/g, "");
 function vevent(e: ScheduleEvent, stamp: string, pageUrl: string): string {
   const streamed = e.watchUrl && e.status !== "canceled";
   const url = streamed ? e.watchUrl! : e.source_url ?? `${pageUrl}#event-${e.id}`;
-  const tag = e.platform === "tiktok" ? " — Rep America LIVE on TikTok" : streamed ? " — LIVE with Rep America" : "";
+  const tag = e.platform === "tiktok" ? " — LIVE with Medi on TikTok" : streamed ? " — LIVE with Medi" : "";
   const lines = [
     "BEGIN:VEVENT",
     `UID:show-event-${e.id}@repamerica.com`,
@@ -23,7 +23,7 @@ function vevent(e: ScheduleEvent, stamp: string, pageUrl: string): string {
     `DESCRIPTION:${esc(`${plainDescription(e)}\n\nSchedule: ${pageUrl}`)}`,
     `URL:${url}`,
     `STATUS:${e.status === "canceled" ? "CANCELLED" : e.status === "tentative" ? "TENTATIVE" : "CONFIRMED"}`,
-    `CATEGORIES:${e.platform === "tiktok" ? "Rep America LIVE" : e.performer === "medi" ? "Rep America LIVE" : PERFORMER_SHORT[e.performer] || "Washington"}`,
+    `CATEGORIES:${e.platform === "tiktok" ? "LIVE with Medi" : e.performer === "medi" ? "LIVE with Medi" : PERFORMER_SHORT[e.performer] || "Washington"}`,
     "END:VEVENT",
   ].filter(Boolean) as string[];
   return lines.map(fold).join("\r\n");
@@ -60,7 +60,7 @@ export async function icsFeed(scope: ScheduleScope, pageUrl: string, calName: st
 const item = (e: ScheduleEvent, pageUrl: string) => ({
   id: e.id,
   title: e.headline,
-  type: e.platform === "tiktok" ? "Rep America LIVE on TikTok" : e.virtual ? "Rep America LIVE" : e.sub ?? (e.performer === "white-house" ? "White House event" : e.performer === "medi" ? "Rep America LIVE" : "Event"),
+  type: e.platform === "tiktok" ? "LIVE with Medi on TikTok" : e.virtual ? "LIVE with Medi" : e.sub ?? (e.performer === "white-house" ? "White House event" : e.performer === "medi" ? "LIVE with Medi" : "Event"),
   topic: e.platform === "tiktok" ? e.sub : null,
   performer: e.performerName || null,
   platform: e.platform,

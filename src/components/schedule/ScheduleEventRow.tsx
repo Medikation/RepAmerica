@@ -11,7 +11,7 @@ export default function ScheduleEventRow({ e, showDay = false }: { e: ScheduleEv
   const cls = ["ra-sched__event", `ra-sched__event--${e.phase}`, canceled ? "ra-sched__event--canceled" : "", tiktok ? "ra-sched__event--tiktok" : "", e.aftershowOf ? "ra-sched__event--after" : ""].filter(Boolean).join(" ");
   // Glanceable row: time · what/where · button. Everything else (venue, doors, official links) sits behind "Details".
   const rally = /rally/i.test(e.title);
-  const label = tiktok ? "Rep America LIVE on TikTok" : e.performer === "trump" && rally && e.city && e.state ? `${e.city}, ${e.state}` : e.headline;
+  const label = tiktok ? "LIVE with Medi on TikTok" : e.performer === "trump" && rally && e.city && e.state ? `${e.city}, ${e.state}` : e.headline;
   const KICKER: Record<string, string> = { trump: "President Trump", vance: "Vice President Vance", rubio: "Secretary Rubio", "white-house": "White House", congress: "Congress", court: "Supreme Court", other: "Major event", medi: "Rep America LIVE" };
   const kicker = tiktok ? (e.aftershowOf ? "After the rally" : "Live") : e.performer === "trump" && rally ? "Trump rally" : KICKER[e.performer] ?? null;
   const closed = e.streamable === false && !replay && !canceled;

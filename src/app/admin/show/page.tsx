@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/adminAuth";
 import { supabaseAdmin } from "@/lib/supabase";
 
-// The Rep America Live playbook: strategy, segments, schedule, title/thumbnail system and the 60-day pilot.
+// The LIVE with Medi playbook: strategy, segments, schedule, title/thumbnail system and the 60-day pilot.
 // Read-only by design (same as /admin/reading): the content lives in Supabase — `show_settings` (header facts),
 // `show_playbook` (sections, trusted HTML), `show_scorecard` (weekly pilot numbers), `show_episodes` (what aired),
 // `show_events` (upcoming Trump / White House / campaign events worth going live for; refreshed daily by a scheduled task) —
@@ -48,7 +48,7 @@ export default async function ShowPage() {
   const scores = (scoreRows ?? []) as Score[];
   const episodes = (episodeRows ?? []) as Episode[];
 
-  const showName = settings.get("show_name") ?? "Rep America Live";
+  const showName = settings.get("show_name") ?? "LIVE with Medi";
   const schedule = settings.get("schedule") ?? "Not set";
   const scheduleNote = settings.get("schedule_note") ?? "";
   const pilotDays = Number(settings.get("pilot_days") ?? 60) || 60;

@@ -14,8 +14,8 @@ export const SCHEDULE_TITLE = "Trump Schedule Today & This Week — White House,
 export const SCHEDULE_DESCRIPTION = "What President Trump is doing today and this week: remarks, signings, news conferences, meetings and travel, with White House press briefings, Vice President JD Vance, Secretary of State Marco Rubio, Congress and the Supreme Court. Times in ET and PT, where to watch, and what happened in the last few days. Updated daily.";
 export const MEDI_PATH = "/schedule";
 export const MEDI_URL = `${SITE}${MEDI_PATH}`;
-export const MEDI_TITLE = "Rep America LIVE Schedule — Live with Medi, Monday to Friday";
-export const MEDI_DESCRIPTION = "When Rep America is live: Medi's weekday show on YouTube — politics, laughs and life — plus the Trump and White House events he covers as they happen. Times in ET and PT.";
+export const MEDI_TITLE = "LIVE with Medi — Rep America Live Schedule";
+export const MEDI_DESCRIPTION = "When Medi is live on Rep America: LIVE with Medi on YouTube — politics, laughs and life — plus the Trump and White House events he covers as they happen. Times in ET and PT.";
 export type ScheduleScope = "political" | "medi";
 export const TIKTOK_URL_DEFAULT = "https://www.tiktok.com/@repamerica/live";
 
@@ -95,8 +95,8 @@ function aftershowFor(rally: ScheduleEvent, now: number, tk: TikTokSettings): Sc
     ...rally,
     id: rally.id + 1000000, // virtual id, stable per rally
     kind: "medi",
-    title: `Rep America LIVE on TikTok — after the ${rally.city ?? ""} rally`.replace("  ", " "),
-    headline: "Rep America LIVE on TikTok — after the rally",
+    title: `LIVE with Medi on TikTok — after the ${rally.city ?? ""} rally`.replace("  ", " "),
+    headline: "LIVE with Medi on TikTok — after the rally",
     sub: tk.headline,
     location: null,
     notes: "Starts as soon as Trump wraps — usually 1½ to 2 hours after the rally begins. Debates, questions, real talk.",
@@ -143,7 +143,7 @@ function dailyFrom(st: Map<string, string>): DailyLive | null {
   return {
     days: sorted, hour, minute,
     minutes: Number(st.get("daily_live_minutes")) || 120,
-    title: st.get("daily_live_title") || "Rep America LIVE with Medi",
+    title: st.get("daily_live_title") || "LIVE with Medi",
     sub: st.get("daily_live_sub") || "Politics, laughs and life",
     url: st.get("daily_live_url") || `${CHANNEL_URL}/live`,
     skip: (st.get("daily_live_skip") ?? "").split(",").map((x) => x.trim()).filter(Boolean),

@@ -55,7 +55,7 @@ function broadcastNode(e: ScheduleEvent, pageUrl: string) {
   return {
     "@type": "BroadcastEvent",
     "@id": `${pageUrl}#broadcast-${e.id}`,
-    name: tiktok ? `Rep America LIVE on TikTok — ${e.sub ?? "Talk to Medi"}` : `Rep America LIVE: ${e.headline}`,
+    name: tiktok ? `LIVE with Medi on TikTok — ${e.sub ?? "Talk to Medi"}` : e.virtual ? e.headline : `LIVE with Medi: ${e.headline}`,
     isLiveBroadcast: true,
     startDate: isoET(e.startsMs),
     url: e.watchUrl,

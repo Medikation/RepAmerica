@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...base,
     alternates: { ...(base.alternates ?? {}), canonical: MEDI_URL, types: { "text/calendar": `${MEDI_URL}.ics`, "application/json": `${MEDI_URL}.json` } },
-    keywords: ["Rep America live", "Medi live", "Rep America schedule", "Rep America live stream time", "live political commentary YouTube", "Medikation live"],
+    keywords: ["LIVE with Medi", "Rep America live", "Medi live", "Rep America schedule", "Rep America live stream time", "live political commentary YouTube", "Medikation live"],
   };
 }
 
@@ -23,13 +23,13 @@ export default async function RepAmericaSchedulePage() {
   const [s, theme] = await Promise.all([getPublicSchedule({ daysAhead: 7, daysBack: 14, scope: "medi" }), getSetting<Record<string, string>>("theme").catch(() => ({}) as Record<string, string>)]);
   const image = theme.share_image_watch_url ?? theme.share_image_fallback ?? null;
   const next = s.upcoming.find((e) => e.watchUrl) ?? null;
-  const jsonLd = scheduleJsonLd(s, { pageUrl: MEDI_URL, title: MEDI_TITLE, description: MEDI_DESCRIPTION, listName: "Rep America LIVE: this week", image });
+  const jsonLd = scheduleJsonLd(s, { pageUrl: MEDI_URL, title: MEDI_TITLE, description: MEDI_DESCRIPTION, listName: "LIVE with Medi: this week", image });
   return (
     <SchedulePageBody
       s={s}
       c={{
         id: "schedule",
-        eyebrow: "Rep America LIVE · times in ET and PT",
+        eyebrow: "LIVE with Medi · times in ET and PT",
         h1: "This Week on Rep America",
         lead: s.daily ? (
           <>
@@ -49,7 +49,7 @@ export default async function RepAmericaSchedulePage() {
         about: (
           <>
             <p>
-              Rep America is Medi&apos;s channel. The show is <strong>Rep America LIVE</strong>{s.daily ? <>, on YouTube {s.daily.label}</> : null}: the day&apos;s politics, clips and posts, open debates, books, money and family. It streams in vertical and widescreen at the same time, so watch whichever way you like.
+              Rep America is Medi&apos;s channel. The show is <strong>LIVE with Medi</strong>{s.daily ? <>, on YouTube {s.daily.label}</> : null}: the day&apos;s politics, clips and posts, open debates, books, money and family. It streams in vertical and widescreen at the same time, so watch whichever way you like.
             </p>
             <p>
               When President Trump or the White House does something worth watching live, Medi goes live for it and it shows up here with a red button. For the full political calendar, including events he isn&apos;t covering, see the <a href={SCHEDULE_PATH}>Trump &amp; White House schedule</a>.

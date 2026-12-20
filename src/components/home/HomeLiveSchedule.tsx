@@ -36,7 +36,7 @@ export default async function HomeLiveSchedule({ id, settings }: { id: string; s
               return (
                 <a key={e.id} className={`ra-home-sched__card${e.phase === "live" ? " ra-home-sched__card--live" : ""}`} href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   <span className="ra-home-sched__when"><b>{dayShortET(e.startsMs)}</b> · {e.aftershowOf ? "~" : ""}{whenET(e)}{whenPT(e) ? ` · ${whenPT(e)}` : ""}</span>
-                  <h3 className="ra-home-sched__name">{tiktok ? "Rep America LIVE on TikTok" : e.headline}</h3>
+                  <h3 className="ra-home-sched__name">{tiktok ? "LIVE with Medi on TikTok" : e.headline}</h3>
                   {tiktok ? <p className="ra-home-sched__place">{e.sub}</p> : e.location && <p className="ra-home-sched__place">{e.location}</p>}
                   <span className={`ra-home-sched__cta${e.watchUrl ? "" : " ra-home-sched__cta--muted"}`}>
                     {e.phase === "live" ? (tiktok ? "● Live on TikTok now" : "● Live now — watch with Medi") : tiktok ? "Join on TikTok →" : e.watchUrl ? "Watch live with Medi →" : e.status === "tentative" ? "Tentative · details" : "Details →"}

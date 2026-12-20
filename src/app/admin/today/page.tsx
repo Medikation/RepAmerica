@@ -60,9 +60,11 @@ const titleDate = (key: string) => { const [, m, d] = key.split("-").map(Number)
 const TALK_TITLE_DEFAULT = "LIVE with Medi | Politics, Laughs & Life | {date}";
 // YouTube tags for the open-topic live — comma-separated, pasted straight into the Tags box (YouTube caps the whole list at 500 characters). Override in show_settings.talk_tags.
 const TALK_TAGS_DEFAULT = "Rep America, RepAmerica, Medi, LIVE with Medi, politics live, live stream, political commentary, Trump, Trump news, news today, politics today, current events, MAGA, America First, conservative, conservative commentary, Republican, White House, live debate, open debate, political debate, live chat, talk show, books, life";
-const TALK_DESCRIPTION_DEFAULT = `Politics, laughs and life, live with Medi. I'm going through posts and clips, reacting to what's happening, and talking about whatever comes up: the news, books, money, family, ridiculous videos, or a debate with the chat. No script.
+const TALK_DESCRIPTION_DEFAULT = `Politics, laughs and life, live with Medi.
 
-Jump in, tell me what's on your mind, and bring your questions or your pushback.
+I'm breaking down the latest news, sharing my take on politics and culture, and digging into the stories and clips that caught my attention. From the state of the country to books, family, money and everyday life, there's plenty to talk about and plenty to laugh about.
+
+Agree with me? Disagree with me? Get in the chat and tell me why. Some of the best conversations start with a little pushback.
 
 New here? Subscribe and turn on notifications to catch the next live.
 
@@ -103,7 +105,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const topics = ((topicRows ?? []) as Topic[]).sort((a, b) => TOPIC_STATUS_ORDER[a.status] - TOPIC_STATUS_ORDER[b.status] || (a.status === "aired" ? (b.aired_on ?? "").localeCompare(a.aired_on ?? "") : a.sort_order - b.sort_order) || a.id - b.id);
   const openTopics = topics.filter((t) => t.status !== "aired");
   const settings = new Map<string, string>(((settingRows ?? []) as Setting[]).filter((s) => s.value != null).map((s) => [s.key, s.value as string]));
-  const showName = settings.get("show_name") ?? "Rep America Live";
+  const showName = settings.get("show_name") ?? "LIVE with Medi";
   const schedule = settings.get("schedule") ?? "Not set";
   const igStreamKey = settings.get("ig_stream_key")?.trim() || null; // Instagram Live stream key — copied into Ecamm each stream
   // The reusable package for his open-topic lives ("LIVE with Medi"): one title + one description, pasted into YouTube every time.

@@ -83,8 +83,8 @@ export default async function TrumpSchedulePage() {
         icsHref: `${SCHEDULE_PATH}.ics`,
         jsonHref: `${SCHEDULE_PATH}.json`,
         crossLink: s.daily
-          ? <>Medi is live on YouTube {s.daily.label}, covering the day&apos;s politics. <a href={MEDI_PATH}>Rep America LIVE schedule →</a></>
-          : <>Looking for Medi&apos;s own lives? <a href={MEDI_PATH}>Rep America LIVE schedule →</a></>,
+          ? <>Medi is live on YouTube {s.daily.label}, covering the day&apos;s politics. <a href={MEDI_PATH}>LIVE with Medi schedule →</a></>
+          : <>Looking for Medi&apos;s own lives? <a href={MEDI_PATH}>LIVE with Medi schedule →</a></>,
         answer: (
           <div className="ra-sched__answer" id="today">
             <div className="ra-sched__answer-cell">
