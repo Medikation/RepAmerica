@@ -131,7 +131,7 @@ function zonedToUtc(y: number, mo: number, d: number, h: number, mi: number, tz:
 }
 
 function dailyFrom(st: Map<string, string>): DailyLive | null {
-  const days = (st.get("daily_live_days") ?? "").split(",").map((x) => Number(x.trim())).filter((x) => Number.isInteger(x) && x >= 0 && x <= 6);
+  const days = (st.get("daily_live_days") ?? "").split(",").map((x) => x.trim()).filter(Boolean).map(Number).filter((x) => Number.isInteger(x) && x >= 0 && x <= 6);
   const m = /^(\d{1,2}):(\d{2})$/.exec((st.get("daily_live_time") ?? "").trim());
   if (!days.length || !m) return null;
   const hour = Number(m[1]), minute = Number(m[2]);
