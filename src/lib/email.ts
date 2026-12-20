@@ -70,7 +70,7 @@ function layout(opts: { kicker: string; title: string; bodyHtml: string; prehead
     ${opts.bodyHtml}
   </td></tr>
   <tr><td align="center" style="padding:28px 32px 36px;border-top:1px solid #eeeeee;font-family:Inter,Helvetica,Arial,sans-serif;">
-    <div style="font-family:Cormorant,'Cormorant Garamond',Georgia,serif;font-size:22px;color:#121212;">America. Ideas. Discussion.</div>
+    <div style="font-family:Cormorant,'Cormorant Garamond',Georgia,serif;font-size:22px;color:#121212;">Politics. Laughs. Life.</div>
     <div style="font-family:Cormorant,'Cormorant Garamond',Georgia,serif;font-size:16px;color:#555555;margin-top:4px;">Building Stronger Americans.</div>
     <div style="width:56px;height:2px;background:#c8102e;margin:16px auto;"></div>
     <div style="font-size:12px;line-height:1.7;color:#777777;">Questions? Reply to this e-mail or write to <a href="mailto:team@repamerica.com" style="color:#777777;">team@repamerica.com</a>.<br>
