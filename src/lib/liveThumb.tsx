@@ -1,6 +1,6 @@
 // Renders the thumbnail for Medi's open-topic lives at its original size (3840×2160). Two styles (show_settings.live_thumb_style):
 //   "medi" (default since 2026-12-13) — his own master with LIVE WITH [MEDI] already on it (src/assets/stream-thumbs/live-medi.png,
-//     YouTube_Thumbnail 2026-12-20, red hat); only the date is drawn: Montserrat Black, navy on a white block under the MEDI block.
+//     YouTube_Thumbnail 2026-12-20T195319, red hat, smiling); only the date is drawn: Montserrat Black, navy on a white block under the MEDI block.
 //   "words" — the earlier look, drawn on the blank photo:
 //   REP AMERICA [LIVE]   ← small branding line, LIVE in a red block
 //   POLITICS.            ← the words: 1–4 lines, all the same size, fitted to the navy column
@@ -41,8 +41,9 @@ const MONTSERRAT_BLACK = { name: "Montserrat", file: "Montserrat-Black.ttf", wei
 type Face = typeof ANTON | typeof MONTSERRAT_BLACK;
 
 // "medi" style: where the date sits on live-medi.png — centred under the red MEDI block, same gap as his Canva example (2026-12-13).
-// Master replaced 2026-12-20 with his red-hat version (MEDI block x 55–1472, bottom 1453); the Dec 13 one is kept as UNUSED_live-medi-2026-12-13.png.
-const MEDI_DATE_CENTER_X = 764, MEDI_DATE_BLOCK_TOP = 1604, MEDI_DATE_BLOCK_H = 270, MEDI_DATE_SIZE = 226, MEDI_DATE_PAD_X = 70;
+// Master replaced 2026-12-20 (evening) with his smiling red-hat version (MEDI block x 55–1472, bottom 1495, 42 px lower than before, so the
+// date block moved down by the same 42 px). Earlier masters are kept as UNUSED_live-medi-2026-12-13.png and UNUSED_live-medi-2026-12-20-redhat-talking.png.
+const MEDI_DATE_CENTER_X = 764, MEDI_DATE_BLOCK_TOP = 1646, MEDI_DATE_BLOCK_H = 270, MEDI_DATE_SIZE = 226, MEDI_DATE_PAD_X = 70;
 export type LiveThumbStyle = "medi" | "words";
 export const liveThumbStyle = (v: string | null | undefined): LiveThumbStyle => ((v || "").trim().toLowerCase() === "words" ? "words" : "medi");
 /** What the thumbnail says, for the caption next to it on the Today tab. */
